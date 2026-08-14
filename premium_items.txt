@@ -1,0 +1,187 @@
+vnum	nev	type	ar_yang	kategoria	ful
+70007	이동반지	0	500000	type0-default	1
+70008	백기	3	100000	flag	1
+70009	보물상자	3	100000	treasure box	1
+70011	등급상승물약	0	500000	rank potion	1
+70014	피의 단약	3	50000	potion	1
+70015	사제붓	0	100000	brush	1
+70020	도화주	3	30000	buff poti	1
+70024	축복의 구슬	3	300000	EXP buff	1
+70026	사라짐의 손거울	3	300000	mirror	1
+70027	무기장의 메모	3	200000	weapon note	1
+70035	만년한철	6	200000	eternal iron	1
+70036	수석 수련자의 메모	3	200000	memo	1
+70052	초재부	16	500000	talisman	1
+70053	재수대길부	16	500000	talisman	1
+70054	삼재예방부	16	500000	talisman	1
+70056	도화주+	3	30000	buff poti	1
+70102	선두	3	100000	head item	1
+70103	불경	6	300000	EXP buff	1
+70251	빨간허브	3	30000	stat herb	1
+70252	파란허브	3	30000	stat herb	1
+70253	그린허브	3	30000	stat herb	1
+70254	보라허브	3	30000	stat herb	1
+70301	커플링	6	100000	type6-default	1
+70302	결혼반지	3	100000	type3-default	1
+71004	용신의 가호	3	200000	dragon buff	1
+71013	축제용폭죽	3	10000	firework	1
+71014	쾌속주	3	50000	speed poti	1
+71018	생명의 환	3	100000	life pill	1
+71019	정신의 환	3	100000	mind pill	1
+71020	용신의 환	3	200000	dragon pill	1
+71021	무신의 축복서	3	300000	buff	1
+71025	야공석	6	100000	stone	1
+71026	현철	6	100000	iron	1
+71027	용신의 생명	3	100000	dragon stat	1
+71028	용신의 공격	3	100000	dragon stat	1
+71029	용신의 지능	3	100000	dragon stat	1
+71030	용신의 방어	3	100000	dragon stat	1
+71031	용신의 지원	3	100000	dragon stat	1
+71032	용신의 축복서	3	300000	dragon buff	1
+71034	쾌속주+	3	50000	speed poti	1
+71044	크리티컬의 장	3	200000	crit book	1
+71045	관통의 장	3	200000	pierce book	1
+71050	이속주	3	50000	speed poti	1
+71056	청룡의숨결	3	150000	dragon breath	1
+71092	둔갑술서	3	50000	transformation	1
+71093	둔갑구	19	50000	transformation	1
+71094	선인의 교훈	3	150000	buff	1
+71097	용신의 공격+	3	100000	dragon stat	1
+71098	용신의 방어+	3	100000	dragon stat	1
+71101	속영주	3	100000	att-speed poti	1
+71102	속영주+	3	100000	att-speed poti	1
+71107	천도복숭아	3	100000	heaven peach	1
+71109	탈석서	3	100000	stone remove	1
+71110	각설탕	6	10000	sugar cube	1
+71111	구멍난양말	6	10000	joke item	1
+71112	탈석서+	18	100000	stone remove	1
+71113	금강경	6	200000	EXP buff	1
+71136	할로윈 사탕	16	10000	candy	1
+70028	무기장의 비전서	3	300000	skill book	2
+70031	진병기비급서	0	300000	skill book	2
+70032	양손검 비전서	0	300000	skill book	2
+70033	한손검 비전서	0	300000	skill book	2
+70034	단검 비전서	0	300000	skill book	2
+70037	망각의 서	22	800000	forget book	2
+70039	야공의 비전서	3	300000	skill book	2
+70055	파해망각서	22	500000	forget book	2
+70101	천명의 서	6	300000	destiny book	2
+71001	주안술서	3	300000	spell book	2
+71002	망각비전서	18	500000	forget book	2
+71003	스킬초기화문서	18	500000	reset scroll	2
+71015	경험의 반지	3	200000	EXP ring	2
+71017	행운의 금화	3	800000	lucky coin	2
+71035	현혹의 물약	18	500000	type18-default	2
+71036	웅귀족장소환서	23	150000	boss summon	2
+71037	밀교교주소환서	23	150000	boss summon	2
+71038	여왕거미소환서	23	150000	boss summon	2
+71039	거대사막거북소환서	23	150000	boss summon	2
+71040	화염왕소환서	23	150000	boss summon	2
+71041	구미호소환서	23	150000	boss summon	2
+71042	사귀왕소환서	23	150000	boss summon	2
+71043	누렁범귀소환서	23	150000	boss summon	2
+71047	동료와 회포	3	100000	companion	2
+71048	환성비급	18	300000	skill book	2
+71049	비단보따리	16	500000	silk bundle	2
+71051	眞·재가비서	3	500000	rare skill book	2
+71052	眞·재경비서	3	500000	rare skill book	2
+71054	제국망명서	18	1500000	empire change	2
+71055	개명서	18	2000000	name change	2
+71057	화석목광맥소환서	23	100000	mine-vein summon	2
+71058	구리광맥소환서	23	100000	mine-vein summon	2
+71059	은맥소환서	23	150000	boss summon	2
+71060	금맥소환서	23	150000	boss summon	2
+71061	옥석맥소환서	23	150000	boss summon	2
+71062	흑단석맥소환서	23	150000	boss summon	2
+71063	조개무더기소환서	23	100000	clams summon	2
+71064	백금맥소환서	23	150000	boss summon	2
+71065	수정석맥소환서	23	150000	boss summon	2
+71066	자수정석맥소환서	23	150000	boss summon	2
+71067	천루광맥소환서	23	100000	mine-vein summon	2
+71068	원앙의 깃털	3	200000	mandarin feather	2
+71080	초급 메틴석소환서	23	200000	metin summon	2
+71081	중급 메틴석소환서	23	200000	metin summon	2
+71082	고급 메틴석소환서	23	200000	metin summon	2
+71083	공척비서	3	500000	skill book	2
+71084	재경비서	3	500000	rare skill book	2
+71085	재가비서	3	500000	rare skill book	2
+71086	레벨업퀘스트(20~29)	3	50000	levelup quest	2
+71087	레벨업퀘스트(30~39)	3	50000	levelup quest	2
+71088	임무수행서(초급)	18	100000	mission scroll	2
+71089	임무수행서(중급)	18	100000	mission scroll	2
+71090	임무수행서(고급)	18	100000	mission scroll	2
+71091	전광판보따리	3	100000	billboard bundle	2
+71095	통행증명서	5	100000	pass paper	2
+71096	통행증명패	16	500000	pass badge	2
+71099	길드인장	18	500000	guild seal	2
+71100	군직초기화문서	18	500000	reset scroll	2
+71103	체력초기화문서	18	500000	reset scroll	2
+71104	지능초기화문서	18	500000	reset scroll	2
+71105	근력초기화문서	18	500000	reset scroll	2
+71106	민첩초기화문서	18	500000	reset scroll	2
+71122	수룡방입장권	5	500000	entry ticket	2
+71123	수룡비늘	5	100000	scale	2
+71129	수룡발톱	5	150000	claw	2
+70001	여신인형	0	500000	goddess doll	3
+70004	근면함의 훈장	16	1000000	diligence medal	3
+70010	창고이용권	0	200000	warehouse ticket	3
+70012	여신의눈물	16	1500000	goddess tear	3
+70013	거대 여신의 눈물	0	2000000	giant tear	3
+70016	인디언 인형	0	500000	indian doll	3
+70017	인디언 팔찌	0	800000	indian bracelet	3
+70018	봉황 귀걸이	0	1000000	phoenix earring	3
+70019	갑부의 목걸이	0	1000000	rich necklace	3
+70021	군주의 증표	18	1000000	lord token	3
+70022	웅신의 심장	0	1000000	bear heart	3
+70023	현인의 지팡이	0	800000	sage staff	3
+70025	시공의 반지	18	1000000	space ring	3
+70029	붉은 깃털펜	16	1000000	type16-default	3
+70030	붉은 외알 안경	0	800000	glasses costume	3
+70038	용기의 망토	3	1000000	cape	3
+70040	웅귀의 뚝심	16	1000000	bravery item	3
+70041	철나한의 주먹	0	800000	iron fist	3
+70042	악마의 가시	0	800000	demon thorn	3
+70044	흑신의 손톱	16	1000000	dark-god claw	3
+70047	언어반지(견본)	16	100000	sample ring	3
+70048	은둔자의 망토	16	2000000	cloak costume	3
+70049	행운의 반지	16	1500000	lucky ring (drop)	3
+70050	선왕의 증표	16	1500000	king token	3
+70051	선왕의 장갑	16	1500000	king gloves	3
+70201	탈색제	3	300000	hair dye	3
+70207	탈색 염색약	3	300000	hair dye	3
+70208	갈색 염색약	3	300000	hair dye	3
+71005	언어반지	16	300000	language ring (7 nap)	3
+71006	언어반지	16	500000	language ring (15 nap)	3
+71007	언어반지	16	800000	language ring (30 nap)	3
+71008	월간어심	16	500000	month ring	3
+71009	창고확장권	16	1000000	warehouse expand	3
+71010	제3의 손	16	1500000	third hand	3
+71011	열정의 가면	16	1000000	mask (30 nap)	3
+71012	육도	16	1000000	six-paths item	3
+71016	도둑의 장갑	3	1000000	thief gloves	3
+71033	열정의 가면	16	600000	mask (15 nap)	3
+71069	화목의 귀걸이	16	1000000	harmony earring	3
+71070	사랑의 팔찌	16	1000000	love bracelet	3
+71071	사랑의 귀걸이	16	1000000	love earring	3
+71072	화목의 팔찌	16	1000000	harmony bracelet	3
+71073	사랑의 목걸이	16	1000000	love necklace	3
+71074	화목의 목걸이	16	1000000	harmony necklace	3
+71075	염색약(흰색)	3	300000	hair dye	3
+71076	염색약(금색)	3	300000	hair dye	3
+71077	염색약(빨간색)	3	300000	hair dye	3
+71078	염색약(갈색)	3	300000	hair dye	3
+71079	염색약(검은색)	3	300000	hair dye	3
+71115	저신이용권	16	1000000	mount ticket	3
+71117	산견신이용권	16	1000000	mount ticket	3
+71119	투지범이용권	16	1000000	mount ticket	3
+71121	사자왕이용권	16	1000000	mount ticket	3
+71124	백사자이용권	16	1000000	mount ticket	3
+71125	흑저신이용권	16	1000000	mount ticket	3
+71126	흑산견신이용권	16	1000000	mount ticket	3
+71127	흑투지범이용권	16	1000000	mount ticket	3
+71128	흑사자이용권	16	1000000	mount ticket	3
+71131	흑마소환권	16	600000	black horse (30 nap)	3
+71132	흑마소환권	16	900000	black horse (60 nap)	3
+71133	흑마소환권	16	1400000	black horse (120 nap)	3
+71134	흑마소환권	16	1800000	black horse (180 nap)	3
+71135	초승달의 반지	16	2000000	crescent ring	3
