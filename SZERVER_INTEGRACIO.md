@@ -1,110 +1,233 @@
-# Szerver oldali integráció — lépésről lépésre (agent útmutató)
+# Szerver oldali integráció — prémium bolt (Yang-alapú)
 
-Ez a dokumentum azt írja le, hogyan köthető be a `premium_shop.sql` a
-szerverbe. **A szerver forrása NEM ebben a repóban van** — a saját szerver
-forráskódjában kell dolgozni; ez a repo csak a kliens oldalt és a generált
-árakat tartalmazza. Az alábbi lépésekhez hozzáférés kell a szerver forráshoz.
+A dokumentum leírja, hogyan kell bekapcsolni a 186 tételes prémium boltot a szerveren.
+**Ez a stock old-metin2 szerverre vonatkozik** (`git.old-metin2.com/metin2/server`).
 
-## 0. Előfeltétel: a szerver shop-rendszerének felderítése
+---
 
-Mielőtt bármit beillesztenél, **tudd meg, hogyan tölti a szerver a shopokat**.
-Keresd a szerver forrásában (sorrendben):
+## 0. Áttekintés
 
-1. **DB táblák**: `shop`, `shop_item`, `mall`, `shopid` — SQL séma / `*.sql` fájlok
-2. **Konfig fájlok**: `shop.txt`, `shop_*.txt`, `npc_shop`, `guild_shop` — tipikus formátumok lentebb
-3. **Scriptelt shopok**: `npc.open_shop(...)` hívások (a NEMESIS spec is ezt használja — ha scriptelt, akkor az SQL teljesen felesleges, a shop scriptekbe kell a lista)
+A prémium bolt két NPC-n jelenik meg (9003 / 9010), 3-3 füllel.
+**FIGYELEM: fülenként max 40 tétel** (`SHOP_HOST_ITEM_MAX_NUM = 40`)!
 
-Ehhez egy meglévő shop konfigja (5–10 sor) a legjobb referencia — abból azonnal
-látszik a formátum.
+| NPC | Fül | Név | db |
+|---|---|---|---|
+| 9003 (1. főváros) | 1 | Kellék / Poti | 20 |
+| | 2 | Buff / EXP | 35 |
+| | 3 | Skill / Könyv | 33 |
+| 9010 (2. főváros) | 1 | Idéző / Küldetés | 38 |
+| | 2 | Ékszer / Kiegészítő | 33 |
+| | 3 | Haj / Ló / Egyéb | 27 |
 
-### Tipikus `shop.txt` formátumok (a 105-ös Ymir forrásokban)
+Minden tétel **Yang-ban** fizethető (nincs sárkányérme).
 
-1. formátum — shop-id alapú:
+---
+
+## 1. shop_table_ex.txt létrehozása
+
+A szerver `data/` mappájába kell tenni a `shop_table_ex.txt` fájlt.
+Ez a fájl határozza meg, melyik NPC milyen boltot nyit, és milyen tételeket árul.
+
+### Formátum
+
 ```
-; shop_id npc_vnum
-1 9003
-; item_vnum count price
-71084 1 500000
-70048 1 2000000
+Group shopnpc
+{
+    npc     group
+    9003    kellek_buff
+    9003    skill_fejlodes
+    9003    premium_divat
+    9010    kellek_buff
+    9010    skill_fejlodes
+    9010    premium_divat
+}
+
+Group kellek_buff
+{
+    cointype    Gold
+    name        Kellék / Buff
+    sort        None
+
+    Group items
+    {
+        vnum    count   price
+        70007   1       500000
+        70008   1       100000
+        ...
+    }
+}
 ```
 
-2. formátum — fejléc nélküli, soronként:
+### Figyelmeztetés
+
+A `shop_table_ex.txt` **CShopEx-et** hoz létre. Ha a szerver már használ sima
+`CShop`-ot ugyanahhoz az NPC-hez (pl. a 9003-as kellékkereskedőnek van sima
+shopja is), akkor a szerver hibát dob:
+
 ```
-9003
-71084:1:500000
-70048:1:2000000
+"9003 cannot have both original shop and extended shop"
 ```
 
-3. DB-alapú (a `premium_shop.sql` ezt a sémát feltételezi):
+**Megoldás:** távolítsd el a 9003/9010-es sima shop bejegyzéseket a szerver
+adatbázisából (vagy a `shop` / `shop_item` táblákból), mielőtt a
+`shop_table_ex.txt`-et betöltöd.
+
+### A teljes fájl
+
+A `shop_table_ex.txt` tartalmát a generátor készíti (`python3 price_mall.py`),
+vagy kézzel is összeállítható. A formátum:
+
+```
+Group shopnpc
+{
+    npc     group
+    9003    kellek_poti
+    9003    buff_exp
+    9003    skill_konyv
+    9010    summons
+    9010    ekszer_kiegeszito
+    9010    haj_lo_egyeb
+}
+
+Group kellek_poti
+{
+    cointype    Gold
+    name        Kellék / Poti
+    sort        None
+
+    Group items
+    {
+        vnum    count   price
+        70007   1       500000
+        70008   1       100000
+        ...
+    }
+}
+```
+
+A generált fájl: `shop_table_ex.txt` (a repo gyökerében).
+Másold a szerver `data/` mappájába.
+
+---
+
+## 2. Alternatíva: SQL alapú shop (ha a szerver ezt használja)
+
+Ha a szerver nem fájl-alapú, hanem SQL alapú shop rendszert használ (`shop` /
+`shop_item` táblák), akkor a `premium_shop.sql` futtatható:
+
 ```sql
-shop(shop_id, npc_vnum, name)
-shop_item(shop_id, item_id, price, position, count)
+-- Ellenőrizd, hogy a séma egyezik-e a szerveredével!
+-- A `premium_shop.sql` tetején lévő CREATE TABLE mutatja a feltételezett sémát.
+
+-- Ha a tábla nevek/oszlopok eltérnek, az INSERT-eket át kell írni.
+
+-- Fontos: ez a séma CShopEx-et használ (3 fül NPC-nként).
+-- Ha a szerver sima CShop-ot használ, akkor a position oszlopot
+-- át kell gondolni (nincs tab támogatás).
 ```
 
-## 1. Az árak beillesztése
+---
 
-- **DB-alapú szerver**: a `premium_shop.sql` közvetlenül futtatható, HA a tábla
-  nevek/oszlopok egyeznek. Ha nem, a fájl tetején lévő `CREATE TABLE` mutatja a
-  feltételezett sémát — ahhoz igazítsd az INSERT-eket (pl. `vnum` vs `item_id`).
-- **Fájl-alapú szerver**: a `premium_items.txt` (vnum + ár) átvihető a szerver
-  shop fájlformátumára. A `price_mall.py` szabályait/kiírását erre a formátumra
-  átírva újragenerálható a teljes lista.
-- **Scriptelt szerver**: generálj belőle `open_shop` hívásokat (lásd 3. pont).
+## 3. NPC elhelyezés a térképen
 
-## 2. Az NPC hozzákötése a shophoz
+A 9003/9010-es NPC-k már a fővárosokban vannak (lásd `metin2_map_a1/npc.txt`).
+Ha új NPC-ket szeretnél (pl. külön bolt kategóriánként), új NPC vnumokat kell
+használni.
 
-A `shop_id` önmagában nem elég: az NPC-nek tudnia kell, melyik shopot nyissa.
+### Elérhető merchant modellek
 
-- DB alapú: a `shop.npc_vnum` mező (9003 / 9010) vagy külön NPC→shop kapcsoló tábla.
-- Fájl alapú: a shop fájlban az NPC vnum mellett kell szerepelnie.
-- Scriptelt: az NPC scriptje hívja az `open_shop`-ot.
+| Vnum | Név | Megjegyzés |
+|---|---|---|
+| 20010 | peddler | Utazó kereskedő — jó választás prémium bolthoz |
+| 20022 | young_merchant | Fiatal kereskedő — szabad modell |
+| 20042 | peddler | Utazó kereskedő (másik variáns) |
 
-A kliens `npclist.txt` szerint: **9003 = goods** (kellékkereskedő, 1. főváros),
-**9010 = goods_02** (2. főváros). A harmadik főváros NPC-je nincs a listában —
-ha kell, ott új NPC vagy a meglévő kellékkereskedő vnuma a szerveren.
+### Új NPC hozzáadása a térképhez
 
-## 3. Scriptelt shop esetén (NEMESIS `npc.open_shop`)
+A `gamefiles/data/map/metin2_map_a1/npc.txt` fájlba (1. főváros):
 
-Ha a szerver scriptelt shopot használ, az SQL helyett ez kell (példa):
 ```
-npc.open_shop("premium", {
-    71084: 500000,
-    70048: 2000000,
-    ...
-})
+// Prémium bolt (új NPC)
+m	680	565	0	0	0	8	1m	100	1	20010
 ```
-A `premium_items.txt` sorai közvetlenül átalakíthatók ilyen listává.
 
-## 4. A sárkányérme/mall kikapcsolása szerver oldalon
+Formátum: `type	cx	cy	sx	sy	z	dir	time	percent	count	vnum`
 
-A kliens UI-t már kikapcsoltuk, de a **szervernek nem szabad** többé:
+- `m` = mob/NPC
+- `cx, cy` = pozíció (térkép koordináta)
+- `z` = magasság (0 = alapértelmezett)
+- `dir` = irány (0-7, 8 = alapértelmezett)
+- `count` = darabszám (1 = egyetlen NPC)
+- `vnum` = NPC vnum (20010 = peddler)
 
-- mall item paketteket küldeni (keresd: `mall`, `mall_item`, `MALL` a szerverben)
-- másodlagos érmét (dragon coin) kezelni (keresd: `SECONDARY`, `secondary_coin`,
-  `cash`, `won`, `point` — a `localeinfo.py` `NumberToSecondaryCoinString`
-  függvényei erre utalnak kliens oldalon)
-- `/click_mall`, `item_mall`, `mall` parancsokat fogadni
+### Új NPC shop konfigja
+
+Ha új NPC-t adsz hozzá (pl. 20010), a `shop_table_ex.txt`-be kell adni:
+
+```
+Group shopnpc
+{
+    npc     group
+    20010   premium_tab1
+    20010   premium_tab2
+    20010   premium_tab3
+}
+
+Group premium_tab1
+{
+    cointype    Gold
+    name        Kellék / Buff
+    sort        None
+    Group items
+    {
+        vnum    count   price
+        70007   1       500000
+        ...
+    }
+}
+```
+
+---
+
+## 4. A sárkányérme rendszer
+
+A stock old-metin2 szerverben a `CShopEx` (bővített shop) kódja benne van, de
+**alapból NEM aktív** — csak akkor töltődik be, ha van `shop_table_ex.txt`.
+A mi konfigunk `cointype: Gold`-ot használ, tehát csak Yang-ot kezel.
+
+Ha a szerveren van `shop_table_ex.txt` sárkányérmés fülekkel (`cointype: SecondaryCoin`),
+azokat át kell írni `Gold`-ra.
+
+---
 
 ## 5. Tesztelés
 
-1. Szerver újraindítás a shop konfiggal.
-2. Bejelentkezés, a 9003/9010 NPC megnyitása → a shop fülön megjelennek a tárgyak Yang árakkal.
-3. Vásárlás teszt (van-e elég pénz, kapja-e a tárgyat).
-4. A kliens `syserr.txt` / `ErrorLog.txt` ellenőrzése a `Madocsa2/` mappában
-   (hibaüzenetek — pl. hiányzó item vnum, rossz pakett).
+1. **Szerver újraindítás** a `shop_table_ex.txt` betöltése után.
+2. **Bejelentkezés**, a 9003-as (vagy új NPC) megnyitása.
+3. **3 fül** jelenik meg: Kellék / Buff, Skill / Fejlődés, Prémium / Divat.
+4. **Vásárlás teszt**: van-e elég Yang, kapja-e a tárgyat.
+5. **Hibaellenőrzés**: a szerver logokban `ShopEx` / `Shop` hibaüzenetek.
+6. **Kliens ellenőrzés**: `syserr.txt` / `ErrorLog.txt` a `Madocsa2/` mappában.
 
-## 6. Árak módosítása később
+---
 
-Egyetlen paranccsal léptethetők (DB):
-```sql
-UPDATE shop_item SET price = price * 2 WHERE shop_id IN (1,2);   -- drágább
-UPDATE shop_item SET price = price / 2 WHERE shop_id IN (1,2);   -- olcsóbb
-```
-Vagy a `price_mall.py` szabályainak módosítása + újrafuttatás.
+## 6. Ismert kérdések
 
-## Ismert hiányosságok / nyitott kérdések
+- **9003/9010 sima shopja**: ha a szervernek már van sima shopja ezekhez
+  az NPC-khez (pl. alap kellékek), azt el kell távolítani, mielőtt a
+  `shop_table_ex.txt`-et betöltöd. Különben a szerver hibát dob.
+- **SHOP_HOST_ITEM_MAX_NUM = 40**: fülenként max 40 tétel. A jelenlegi
+  elosztás minden fülben ≤40 (20/35/33/38/33/27).
+- **Új NPC modellek**: ha nem a meglévő 9003/9010-at használod, új NPC
+  vnumokhoz a kliensben is kell a modellfájl (`.m2`). A 20010/20022 modellek
+  már benne vannak a kliensben.
 
-- A mobok pontos gold dropja nem ismert (a kliens mob protóját nem dekódoltuk) —
-  ha a teszt alapján az órabér nagyon más, az ársávokat arányosan léptetni kell.
-- A harmadik főváros NPC vnuma a szerveren ellenőrizendő.
-- A `premium_shop.sql` sémája feltételezés — a szerver tényleges sémájához igazítandó.
+---
+
+## 7. Következő lépések
+
+1. Döntsd el: 9003/9010 (CShopEx, 3 fül) vagy új NPC-k?
+2. Ha 9003/9010: távolítsd el a sima shop bejegyzéseket.
+3. Hozd létre a `shop_table_ex.txt`-et a `data/` mappában.
+4. Indítsd újra a szervert.
+5. Teszteld a boltot.
